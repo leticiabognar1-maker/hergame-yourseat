@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Her Game. Your Seat.</title>
+<meta name="claude:search" content="Her Game. Your Seat. is a campaign page for women’s sport. Pick the kind of game you enjoy, get a sport to try, and pledge to watch with a friend. Bold purple and orange mobile design.">
+<style>
+:root{--bg:#ffb000;--ink:#2b145a;--card:#fffaf0;--hot:#c8361d;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#190c36;--ink:#ffd166;--card:#2e1d55;--hot:#ff8a70;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#190c36;--ink:#ffd166;--card:#2e1d55;--hot:#ff8a70;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 system-ui,sans-serif}
+main{max-width:34rem;margin:auto;padding:1.5rem 1.25rem 3rem}
+h1{font-size:clamp(3.5rem,19vw,6.5rem);line-height:.9;margin:.5rem 0 1rem;font-weight:900;text-transform:uppercase;letter-spacing:-.03em}
+h2{margin:2.5rem 0 .75rem;line-height:1.2}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+button{font:inherit;font-weight:700;min-height:48px;padding:.5rem 1.1rem;border-radius:99px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.card{background:var(--card);border-radius:1rem;padding:1.25rem;margin-top:1rem}
+.card strong{color:var(--hot);display:block;font-size:1.4rem}
+</style></head><body><main>
+<p><b>Women are playing. Be there.</b></p>
+<h1>Her game. Your seat.</h1>
+<p>Pick one game. Bring one friend.</p>
+<h2 id="q">1. What do you enjoy?</h2>
+<div class="chips" role="group" aria-labelledby="q"></div>
+<div class="card" aria-live="polite"><strong id="t">Tap anything above</strong><span id="d">We’ll suggest a game to try.</span></div>
+<h2>2. Find a game</h2>
+<p>Search for your nearest women’s team, pro, college or local club. Check its official site for fixtures, tickets and where to stream.</p>
+<h2>3. Claim your seat</h2>
+<button id="p" aria-pressed="false">I’ll watch a game with a friend</button>
+</main>
+<script>
+const items=["Fast breaks","Big goals","Long rallies","Hard hits","Pure speed"];
+const meals={"Fast breaks":["Try basketball","Quick scoring and close-up action make it easy to follow from your first game."],"Big goals":["Try football (soccer)","Come for the build-up, stay for the roar when the ball goes in."],"Long rallies":["Try volleyball","Watch how long a team can keep a point alive."],"Hard hits":["Try rugby","Big tackles, bold running and plenty of momentum swings."],"Pure speed":["Try track and field","Sprint races are over in moments, so pick your runner fast."]};
+const box=document.querySelector(".chips");
+items.forEach(n=>{const b=document.createElement("button");b.textContent=n;b.setAttribute("aria-pressed","false");b.onclick=()=>{box.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));t.textContent=meals[n][0];d.textContent=meals[n][1]};box.append(b)});
+const p=document.getElementById("p");
+function done(){p.setAttribute("aria-pressed","true");p.textContent="Seat claimed. Now text that friend!"}
+try{if(localStorage.getItem("hgys"))done()}catch(e){}
+p.onclick=()=>{done();try{localStorage.setItem("hgys","1")}catch(e){}};
+</script></body></html>
